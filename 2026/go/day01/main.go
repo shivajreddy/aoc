@@ -34,8 +34,9 @@ func main() {
 	}
 
 	slices.SortFunc(entries, func(a, b entry) int {
-		if c := cmp.Compare(b.val, a.val); c != 0 {
-			return c // value descending
+		// if c := cmp.Compare(b.val, a.val); c != 0 { value descending
+		if c := cmp.Compare(a.val, b.val); c != 0 { // value ascending
+			return c
 		}
 		return cmp.Compare(a.key, b.key) // tie-breaker: key ascending
 	})
